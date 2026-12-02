@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoAgent.AI — 24/7 AI WhatsApp Agent & Premier Engineering Agency</title>
+  <meta name="description" content="Never miss a lead again. AutoAgent AI develops premier Websites, Native Applications, and smart 24/7 AI WhatsApp Agents that automate bookings, clear backlogs, and monetize off-hours.">
+  
+  <!-- Fonts: Noto Sans for Display/Headings, Plus Jakarta Sans for Scannable UI Copy -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#08060F',
+              darker: '#05030A',
+              card: '#110D20',
+              border: 'rgba(236, 72, 153, 0.15)',
+              pink: '#F43F5E',
+              neonPink: '#FF2E93',
+              purple: '#A855F7',
+              violet: '#7C3AED',
+              deepPurple: '#1F1138',
+              waGreen: '#25D366',
+              waGreenGlow: '#22c55e',
+            }
+          },
+          fontFamily: {
+            display: ['"Noto Sans"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          boxShadow: {
+            'neon-pink': '0 0 30px -5px rgba(255, 46, 147, 0.35)',
+            'neon-purple': '0 0 35px -5px rgba(168, 85, 247, 0.35)',
+            'neon-green': '0 0 25px -5px rgba(37, 211, 102, 0.4)',
+            'glow-card': '0 8px 32px 0 rgba(168, 85, 247, 0.12)',
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'glow': 'glow 3s ease-in-out infinite alternate',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            glow: {
+              '0%': { opacity: '0.4' },
+              '100%': { opacity: '0.8' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar & Utility Overrides */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #08060F;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2B1E4A;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FF2E93;
+    }
+
+    /* Glassmorphism Classes */
+    .glass-header {
+      background: rgba(8, 6, 15, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .glass-card {
+      background: linear-gradient(135deg, rgba(26, 18, 48, 0.65) 0%, rgba(14, 10, 27, 0.8) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(236, 72, 153, 0.16);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-card:hover {
+      border-color: rgba(255, 46, 147, 0.45);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px -10px rgba(255, 46, 147, 0.25);
+    }
+
+    .glass-input {
+      background: rgba(18, 13, 33, 0.85);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      color: #F8FAFC;
+      transition: all 0.2s ease;
+    }
+    .glass-input:focus {
+      outline: none;
+      border-color: #FF2E93;
+      box-shadow: 0 0 15px rgba(255, 46, 147, 0.3);
+    }
+
+    /* Gradient Text */
+    .text-gradient-pink-purple {
+      background: linear-gradient(135deg, #FF2E93 0%, #D946EF 50%, #A855F7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .text-gradient-purple-blue {
+      background: linear-gradient(135deg, #C084FC 0%, #818CF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Ambient Background Lights */
+    .ambient-glow-pink {
+      background: radial-gradient(circle, rgba(255, 46, 147, 0.18) 0%, rgba(0, 0, 0, 0) 70%);
+    }
+    .ambient-glow-purple {
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.16) 0%, rgba(0, 0, 0, 0) 70%);
+    }
+
+    /* Phone Mock styling */
+    .whatsapp-bubble-received {
+      background: #1F2C34;
+      color: #E9EDEF;
+      border-radius: 0px 14px 14px 14px;
+    }
+    .whatsapp-bubble-sent {
+      background: #005C4B;
+      color: #E9EDEF;
+      border-radius: 14px 0px 14px 14px;
+    }
+  </style>
+</head>
+<body class="bg-[#08060F] text-slate-100 font-sans antialiased selection:bg-pink-500 selection:text-white relative overflow-x-hidden">
+
+  <!-- BACKGROUND AMBIENT GLOWS -->
+  <div class="fixed top-0 left-1/4 w-[600px] h-[600px] ambient-glow-pink pointer-events-none z-0 blur-3xl"></div>
+  <div class="fixed top-1/3 right-10 w-[700px] h-[700px] ambient-glow-purple pointer-events-none z-0 blur-3xl"></div>
+  <div class="fixed bottom-10 left-10 w-[550px] h-[550px] ambient-glow-pink pointer-events-none z-0 blur-3xl opacity-60"></div>
+
+  <!-- 1. NAVIGATION STICKY HEADER -->
+  <header class="sticky top-0 z-50 glass-header transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Left-aligned bold dynamic text logo -->
+      <a href="#" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-pink-600 via-purple-600 to-indigo-500 p-[2px] shadow-neon-pink group-hover:scale-105 transition-transform duration-300">
+          <div class="w-full h-full bg-[#0E0A1E] rounded-[10px] flex items-center justify-center">
+            <svg class="w-5 h-5 text-pink-400 group-hover:text-pink-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a8 8 0 0 0-8 8c0 3.3 2 6.2 5 7.4V22l4-2.5 4 2.5v-4.6c3-1.2 5-4.1 5-7.4a8 8 0 0 0-8-8z"/>
+              <circle cx="9" cy="10" r="1"/>
+              <circle cx="15" cy="10" r="1"/>
+              <path d="M9.5 14a4 4 0 0 0 5 0"/>
+            </svg>
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-extrabold text-2xl tracking-tight text-white group-hover:text-pink-400 transition-colors">
+            Vino <span class="text-pink-500">Technologies</span>
+          </span>
+          <span class="text-[10px] uppercase tracking-widest text-purple-300 font-semibold -mt-1">
+            Autonomous Engineering Studio
+          </span>
+        </div>
+      </a>
+
+      <!-- Centered plain text anchor navigation columns -->
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+        <a href="#features" class="hover:text-pink-400 hover:scale-105 transition-all duration-200">Features</a>
+        <a href="#benefits" class="hover:text-pink-400 hover:scale-105 transition-all duration-200">Products</a>
+        <a href="#portfolio" class="hover:text-pink-400 hover:scale-105 transition-all duration-200">Client Portfolio</a>
+        <a href="#contact" class="hover:text-pink-400 hover:scale-105 transition-all duration-200">Contact Us</a>
+      </nav>
+
+      <!-- Right-aligned high-contrast CTA button -->
+      <div class="flex items-center gap-4">
+        <a href="#contact" class="relative group hidden sm:inline-flex items-center justify-center px-6 py-2.5 text-sm font-bold tracking-wide text-white transition-all duration-300 rounded-xl overflow-hidden focus:outline-none">
+          <span class="absolute inset-0 bg-gradient-to-r from-pink-500 via-purple-600 to-pink-500 bg-[length:200%_auto] animate-[gradient_3s_ease_infinite] group-hover:opacity-90"></span>
+          <span class="absolute inset-0 rounded-xl shadow-neon-pink opacity-80 group-hover:opacity-100 transition-opacity"></span>
+          <span class="relative flex items-center gap-2">
+            Get Started
+            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </span>
+        </a>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobileMenuBtn" aria-label="Toggle navigation menu" class="md:hidden p-2 text-slate-300 hover:text-white focus:outline-none">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden glass-header border-t border-purple-900/40 px-6 py-5 space-y-4">
+      <a href="#features" class="block text-slate-200 hover:text-pink-400 font-medium py-1">Features</a>
+      <a href="#benefits" class="block text-slate-200 hover:text-pink-400 font-medium py-1">Benefits</a>
+      <a href="#portfolio" class="block text-slate-200 hover:text-pink-400 font-medium py-1">Client Portfolio</a>
+      <a href="#contact" class="block text-slate-200 hover:text-pink-400 font-medium py-1">Contact Us</a>
+      <a href="#contact" class="block text-center w-full py-3 bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold rounded-xl shadow-neon-pink">
+        Get Started Free
+      </a>
+    </div>
+  </header>
+
+  <!-- 2. SPLIT HERO BANNER GRID -->
+  <section class="relative pt-12 pb-24 lg:pt-20 lg:pb-32 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Top Pill Notification -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-950/70 border border-pink-500/30 text-xs font-semibold text-pink-300 mb-8 backdrop-blur-md animate-float">
+        <span class="flex h-2 w-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span class="flex h-2 w-2 rounded-full bg-emerald-500 -ml-3"></span>
+        <span class="tracking-wide">AI AUTOMATION &amp; FULL-STACK TECH STUDIO</span>
+        <span class="text-slate-400 font-normal">| Powered by WhatsApp Cloud Engine</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- Left Block -->
+        <div class="lg:col-span-7 space-y-8">
+          
+          <!-- Deep bold display headline with accent green highlight -->
+          <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.12]">
+            Never Miss a Lead Again. 
+            <span class="block mt-2 text-[#25D366] drop-shadow-[0_0_24px_rgba(37,211,102,0.45)]">
+              Your 24/7 AI WhatsApp Agent is Always Awake.
+            </span>
+          </h1>
+
+          <!-- Descriptive paragraph -->
+          <p class="text-lg sm:text-xl text-slate-300 font-normal leading-relaxed max-w-2xl">
+            We are a premier technology development and AI automation agency with elite, multi-disciplinary engineering power. We build <span class="text-pink-400 font-medium"> Responsive Websites</span>, high-performance <span class="text-purple-400 font-medium">Mobile Applications</span>, and intelligent <span class="text-emerald-400 font-medium">AI Agents</span> that work around the clock—instantly answering missed calls, clearing late-night backlogs, and booking qualified appointments directly onto your calendar and sending reminders for the appointments.
+          </p>
+
+
+          <!-- Primary and secondary action-button groups -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+            <!-- Primary Action -->
+            <a href="#contact" class="flex items-center justify-center gap-3 px-8 py-4 rounded-xl text-base font-bold text-white bg-gradient-to-r from-pink-500 via-fuchsia-600 to-purple-600 hover:from-pink-600 hover:to-purple-700 shadow-neon-pink hover:shadow-[0_0_35px_rgba(255,46,147,0.5)] transition-all transform hover:-translate-y-0.5 active:translate-y-0">
+              <span>Deploy Your AI Agent</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </a>
+
+            <!-- Secondary Action -->
+          
+
+<button
+  type="button"
+  onclick="playDemoVideo()"
+  class="flex items-center justify-center gap-3 px-7 py-4 rounded-xl text-base font-semibold text-slate-200 bg-[#17122B] hover:bg-[#20183E] border border-purple-500/30 hover:border-pink-500/50 transition-all shadow-sm"
+>
+  <svg class="w-5 h-5 text-emerald-400" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M8 5v14l11-7z"/>
+  </svg>
+  <span>Watch Interactive Demo</span>
+</button>
+
+
+          </div>
+
+          <!-- Trust Badges & Metrics Strip -->
+          <div class="pt-6 border-t border-purple-900/40 grid grid-cols-3 gap-4 max-w-xl">
+            <div>
+              <div class="font-display font-black text-2xl text-pink-400">99.98%</div>
+              <div class="text-xs text-slate-400 font-medium mt-0.5">Uptime Reliability</div>
+            </div>
+            <div>
+              <div class="font-display font-black text-2xl text-purple-400">&lt; 1.2s</div>
+              <div class="text-xs text-slate-400 font-medium mt-0.5">Response Latency</div>
+            </div>
+            <div>
+              <div class="font-display font-black text-2xl text-[#25D366]">3.8x</div>
+              <div class="text-xs text-slate-400 font-medium mt-0.5">Lead Conversion Lift</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Block: Rich visual framing container with interactive WhatsApp logic patterns -->
+        <div id="demo-preview" class="lg:col-span-5 relative">
+          
+          <!-- Decorative Glow halo around phone frame -->
+          <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-pink-500 to-purple-600 opacity-30 blur-xl group-hover:opacity-50 transition duration-1000"></div>
+
+          <!-- Abstract High-Fidelity Interactive Dashboard Mock Layout -->
+
+<div class="relative rounded-3xl bg-[#0D0A1B] border border-pink-500/25 shadow-2xl p-4 sm:p-5 overflow-hidden">
+  <div  id="demo-preview" class="w-full overflow-hidden rounded-2xl">
+    <video
+     id="demoVideo"
+    class="block w-full h-auto max-h-[80vh] rounded-2xl bg-black"
+    controls
+    playsinline
+    preload="metadata"
+    >
+      <source
+        src="./WhatsApp Video 2026-10-19 at 4.19.44 PM.mp4"
+        type="video/mp4"
+      />
+      Your browser does not support HTML video.
+    </video>
+     <p id="video-error" class="hidden mt-3 text-sm text-pink-300">
+    Video could not load. Check the file path and filename.
+  </p>
+  </div>
+</div>
+
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FEATURE VALUE PROPOSITION CARDS -->
+  <section id="features" class="py-24 relative bg-[#090714] border-y border-purple-950/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Title & Narrative Lead -->
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <div class="inline-block px-4 py-1 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-400 font-semibold text-xs tracking-wider uppercase">
+          Autonomous Lead Acquisition
+        </div>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
+          Why Your Business Loses Customers While You Sleep
+        </h2>
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+          68% of inbound prospect inquiries happen outside standard business hours. When response times exceed 5 minutes, conversion rates crater by 391%. AutoAgent AI solves every bottleneck.
+        </p>
+      </div>
+
+      <!-- Four High-Performance Structural Grid Items -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <!-- Feature Card 1 -->
+        <div class="glass-card rounded-2xl p-8 relative group overflow-hidden">
+          <div class="absolute -top-12 -right-12 w-32 h-32 bg-pink-500/10 rounded-full blur-2xl group-hover:bg-pink-500/25 transition-all"></div>
+          
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center text-white mb-6 shadow-neon-pink">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+          </div>
+
+          
+
+          <h3 class="font-display font-bold text-2xl text-white mb-3 group-hover:text-pink-300 transition-colors">
+            Effortless Appointment Scheduling
+          </h3>
+
+          <p class="text-slate-300 text-sm leading-relaxed mb-6">
+            Resolve complex bookings directly inside WhatsApp. Our automated agent detects time zones, checks real-time calendar availability, proposes open slots, and confirms meetings instantly—no external links or redirects required.
+          </p>
+
+          <div class="pt-4 border-t border-purple-900/40 flex items-center justify-between text-xs text-slate-400">
+            <span class="flex items-center gap-1.5 text-slate-300 font-medium">
+              <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              No Apps. No Forms. Just Scheduling.
+            </span>
+            <span class="font-mono text-pink-400"></span>
+          </div>
+        </div>
+
+        <!-- Feature Card 2 -->
+        <div class="glass-card rounded-2xl p-8 relative group overflow-hidden">
+          <div class="absolute -top-12 -right-12 w-32 h-32 bg-purple-500/10 rounded-full blur-2xl group-hover:bg-purple-500/25 transition-all"></div>
+          
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center text-white mb-6 shadow-neon-purple">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-400">Always Awake</span>
+          </div>
+
+          <h3 class="font-display font-bold text-2xl text-white mb-3 group-hover:text-purple-300 transition-colors">
+            Uninterrupted 24/7 Availability
+          </h3>
+
+          <p class="text-slate-300 text-sm leading-relaxed mb-6">
+            Never miss a lead when your team is offline. Whether inquiries arrive late at night or during peak holidays, every prospect receives instant, hyper-personalized conversational engagement around the clock.
+          </p>
+
+          <div class="pt-4 border-t border-purple-900/40 flex items-center justify-between text-xs text-slate-400">
+            <span class="flex items-center gap-1.5 text-slate-300 font-medium">
+              <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              Your 24/7 Scheduling Agent, Right Inside WhatsApp.
+            </span>
+            <span class="font-mono text-purple-400"></span>
+          </div>
+        </div>
+
+        <!-- Feature Card 3 -->
+        <div class="glass-card rounded-2xl p-8 relative group overflow-hidden">
+          <div class="absolute -top-12 -right-12 w-32 h-32 bg-pink-500/10 rounded-full blur-2xl group-hover:bg-pink-500/25 transition-all"></div>
+          
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-pink-600 via-fuchsia-600 to-purple-600 flex items-center justify-center text-white mb-6 shadow-neon-pink">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+
+          
+
+          <h3 class="font-display font-bold text-2xl text-white mb-3 group-hover:text-pink-300 transition-colors">
+            CRM & customer segmentation
+          </h3>
+
+          <p class="text-slate-300 text-sm leading-relaxed mb-6">
+            WhatsApp automation integrates with CRM to group contacts by behavior, purchases, or intent. It triggers personalized broadcasts, automated follow-ups, and support tailored to each segment—boosting engagement, customer retention, and conversion rates directly in chat.
+          </p>
+
+          <div class="pt-4 border-t border-purple-900/40 flex items-center justify-between text-xs text-slate-400">
+            <span class="flex items-center gap-1.5 text-slate-300 font-medium">
+              <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              Turn Conversations Into Confirmed Bookings.
+            </span>
+            <span class="font-mono text-emerald-400"></span>
+          </div>
+        </div>
+
+        <!-- Feature Card 4 -->
+        <div class="glass-card rounded-2xl p-8 relative group overflow-hidden">
+          <div class="absolute -top-12 -right-12 w-32 h-32 bg-purple-500/10 rounded-full blur-2xl group-hover:bg-purple-500/25 transition-all"></div>
+          
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-violet-600 to-purple-800 flex items-center justify-center text-white mb-6 shadow-neon-purple">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+
+          
+
+          <h3 class="font-display font-bold text-2xl text-white mb-3 group-hover:text-purple-300 transition-colors">
+            Smart analytics & reporting
+          </h3>
+
+          <p class="text-slate-300 text-sm leading-relaxed mb-6">
+            Smart WhatsApp analytics track delivery, read rates, and chatbot journeys in real time, delivering clear insights to optimize conversions, speed up support, and automate performance reporting.
+          </p>
+
+          <div class="pt-4 border-t border-purple-900/40 flex items-center justify-between text-xs text-slate-400">
+            <span class="flex items-center gap-1.5 text-slate-300 font-medium">
+              <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              Let Chatbots Do the Scheduling Heavy Lifting.
+            </span>
+            <span class="font-mono text-pink-400"></span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE PORTFOLIO MATRIX SHOWCASE -->
+  <section id="portfolio" class="py-24 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div>
+          <div class="inline-block px-4 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 font-semibold text-xs tracking-wider uppercase mb-3">
+            Engineering Portfolio Matrix
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
+            Recent Client Deliverables &amp; Design Systems
+          </h2>
+        </div>
+        <p class="text-slate-400 text-sm max-w-md">
+          Explore our production deployments. Each thumbnail represents a distinct full-stack technology tier engineered for enterprise scalability.
+        </p>
+      </div>
+
+      <!-- Two-by-Two Preview Card Dashboard -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <!-- Portfolio Card 1: Responsive Website -->
+        <div onclick="openPortfolioModal('saas')" class="group relative rounded-2xl p-1 bg-gradient-to-br from-pink-500/40 via-purple-600/20 to-transparent hover:from-pink-500 hover:to-purple-600 transition-all duration-500 cursor-pointer shadow-lg hover:shadow-neon-pink">
+          <div class="rounded-2xl bg-[#0F0B1E] p-6 h-full flex flex-col justify-between overflow-hidden relative">
+            
+            <!-- Abstract Linear Gradient Thumbnail Surface -->
+            <div class="h-56 rounded-xl relative overflow-hidden mb-6 flex flex-col justify-between p-5 border border-pink-500/30"
+                 style="background-image: url('./Screenshot\ 2026-10-19\ 215820.png'); background-size: cover; background-position: center;">
+              
+              <div class="flex items-center justify-between z-10">
+                <span class="px-3 py-1 rounded-full bg-pink-500/30 border border-pink-400/40 text-pink-300 font-semibold text-xs tracking-wide">
+                  Responsive Website
+                </span>
+                <span class="text-xs font-mono text-slate-300 bg-black/40 px-2.5 py-1 rounded backdrop-blur-md">
+                  ARR Metric +280%
+                </span>
+              </div>
+
+          
+
+              <div class="absolute inset-0 bg-[radial-gradient(#ec4899_1px,transparent_1px)] [background-size:12px_12px] opacity-20"></div>
+            </div>
+
+            <!-- Card Meta Content -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-display font-bold text-2xl text-white group-hover:text-pink-400 transition-colors">
+                  Valstom Energy
+                </h3>
+                <span class="text-pink-400 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                  </svg>
+                </span>
+              </div>
+              <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                Built in 1 month, this website for a UAE oil & gas supplier was developed from rough concepts into custom code with AI-generated visuals, securely deployed on AWS.
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs font-medium">
+                <span class="px-2.5 py-1 rounded-md bg-purple-950/60 text-purple-300 border border-purple-800/40">Figma AI</span>
+                <span class="px-2.5 py-1 rounded-md bg-purple-950/60 text-purple-300 border border-purple-800/40">HTML,CSS</span>
+                <span class="px-2.5 py-1 rounded-md bg-purple-950/60 text-purple-300 border border-purple-800/40">AWS</span>
+                <span class="px-2.5 py-1 rounded-md bg-pink-950/60 text-pink-300 border border-pink-800/40">Click to View Specs</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Portfolio Card 2: Web Design -->
+        <div onclick="openPortfolioModal('web')" class="group relative rounded-2xl p-1 bg-gradient-to-br from-purple-500/40 via-violet-600/20 to-transparent hover:from-purple-500 hover:to-indigo-600 transition-all duration-500 cursor-pointer shadow-lg hover:shadow-neon-purple">
+          <div class="rounded-2xl bg-[#0F0B1E] p-6 h-full flex flex-col justify-between overflow-hidden relative">
+            
+            
+            <!-- Abstract Linear Gradient Thumbnail Surface -->
+         <div
+  class="h-56 rounded-xl relative overflow-hidden mb-6 flex flex-col justify-between p-5 border border-purple-500/30"
+  style="background-image: url('./Screenshot_19-10-2026_214246_my-techwings.vercel.app.jpeg'); background-size: cover; background-position: center;"
+>
+
+              <div class="flex items-center justify-between z-10">
+                <span class="px-3 py-1 rounded-full bg-purple-500/30 border border-purple-400/40 text-purple-300 font-semibold text-xs tracking-wide">
+                  Web Design
+                </span>
+                <span class="text-xs font-mono text-slate-300 bg-black/40 px-2.5 py-1 rounded backdrop-blur-md">
+                  Conversion +140%
+                </span>
+              </div>
+
+          
+
+              <div class="absolute inset-0 bg-[radial-gradient(#a855f7_1px,transparent_1px)] [background-size:12px_12px] opacity-20"></div>
+            </div>
+
+            <!-- Card Meta Content -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-display font-bold text-2xl text-white group-hover:text-purple-300 transition-colors">
+                  My Tech Wings (Laptop sales)
+                </h3>
+                <span class="text-purple-400 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                  </svg>
+                </span>
+              </div>
+              <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                Built by our team in just 10 days, this website serves a Chennai-based business specializing in refurbished laptops and repair services.
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs font-medium">
+                <span class="px-2.5 py-1 rounded-md bg-purple-950/60 text-purple-300 border border-purple-800/40">FIGMA AI</span>
+                <span class="px-2.5 py-1 rounded-md bg-purple-950/60 text-purple-300 border border-purple-800/40">React vite</span>
+                <span class="px-2.5 py-1 rounded-md bg-purple-950/60 text-purple-300 border border-purple-800/40">mongoDB</span>
+                <span class="px-2.5 py-1 rounded-md bg-pink-950/60 text-pink-300 border border-pink-800/40">Click to View Specs</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Portfolio Card 3: E-Commerce UI -->
+        <div onclick="openPortfolioModal('ecommerce')" class="group relative rounded-2xl p-1 bg-gradient-to-br from-pink-500/40 via-rose-600/20 to-transparent hover:from-pink-500 hover:to-fuchsia-600 transition-all duration-500 cursor-pointer shadow-lg hover:shadow-neon-pink">
+          <div class="rounded-2xl bg-[#0F0B1E] p-6 h-full flex flex-col justify-between overflow-hidden relative">
+            
+            <!-- Abstract Linear Gradient Thumbnail Surface -->
+            <div class="h-56 rounded-xl relative overflow-hidden mb-6 flex flex-col justify-between p-5 border border-pink-500/30"
+                 style="background-image: url('./2f54b0220896119.67cae9afc1412.jpg'); background-size: cover; background-position: center;">
+              
+              <div class="flex items-center justify-between z-10">
+                <span class="px-3 py-1 rounded-full bg-rose-500/30 border border-rose-400/40 text-rose-300 font-semibold text-xs tracking-wide">
+                  E-Commerce UI
+                </span>
+                
+              </div>
+
+           
+
+              <div class="absolute inset-0 bg-[radial-gradient(#f43f5e_1px,transparent_1px)] [background-size:12px_12px] opacity-20"></div>
+            </div>
+
+            <!-- Card Meta Content -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-display font-bold text-2xl text-white group-hover:text-pink-300 transition-colors">
+                  Niorra.eu
+                </h3>
+                <span class="text-rose-400 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                  </svg>
+                </span>
+              </div>
+              <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                Niorra is a Germany-based e-commerce store offering authentic Indian ethnic wear. Built with clean UX, bilingual support (EN/DE), and secure global payment gateways for seamless shopping.
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs font-medium">
+                <span class="px-2.5 py-1 rounded-md bg-purple-950/60 text-purple-300 border border-purple-800/40">E-Commerce</span>
+                <span class="px-2.5 py-1 rounded-md bg-purple-950/60 text-purple-300 border border-purple-800/40">PayPal</span>
+                <span class="px-2.5 py-1 rounded-md bg-purple-950/60 text-purple-300 border border-purple-800/40">UI/UX</span>
+                <span class="px-2.5 py-1 rounded-md bg-pink-950/60 text-pink-300 border border-pink-800/40">Click to View Specs</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Portfolio Card 4: Mobile Application UI -->
+        <div onclick="openPortfolioModal('mobile')" class="group relative rounded-2xl p-1 bg-gradient-to-br from-fuchsia-500/40 via-purple-600/20 to-transparent hover:from-fuchsia-500 hover:to-emerald-500 transition-all duration-500 cursor-pointer shadow-lg hover:shadow-neon-purple">
+          <div class="rounded-2xl bg-[#0F0B1E] p-6 h-full flex flex-col justify-between overflow-hidden relative">
+            
+            <!-- Abstract Linear Gradient Thumbnail Surface -->
+            <div class="h-56 rounded-xl relative overflow-hidden mb-6 flex flex-col justify-between p-5 border border-fuchsia-500/30"
+                 style="background-image: url('./4317990.jpg'); background-size: cover; background-position: center;">
+              
+              <div class="flex items-center justify-between z-10">
+                <span class="px-3 py-1 rounded-full bg-fuchsia-500/30 border border-fuchsia-400/40 text-fuchsia-300 font-semibold text-xs tracking-wide">
+                  Mobile Application UI
+                </span>
+                <span class="text-xs font-mono text-slate-300 bg-black/40 px-2.5 py-1 rounded backdrop-blur-md">
+                  iOS &amp; Android Native
+                </span>
+              </div>
+
+          
+
+              <div class="absolute inset-0 bg-[radial-gradient(#d946ef_1px,transparent_1px)] [background-size:12px_12px] opacity-20"></div>
+            </div>
+
+            <!-- Card Meta Content -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-display font-bold text-2xl text-white group-hover:text-fuchsia-300 transition-colors">
+                  Whats app AI Agent
+                </h3>
+                <span class="text-fuchsia-400 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                  </svg>
+                </span>
+              </div>
+              <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                A WhatsApp AI Agent is an automated assistant powered by LLMs that handles customer chats 24/7. Unlike basic rule-based bots, it understands intent, context, and natural language to answer FAQs, book appointments, qualify leads, and take actions via API integrations.
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs font-medium">
+                <span class="px-2.5 py-1 rounded-md bg-purple-950/60 text-purple-300 border border-purple-800/40">Webhook & Ingestion Pipeline</span>
+                <span class="px-2.5 py-1 rounded-md bg-purple-950/60 text-purple-300 border border-purple-800/40">LLM & Prompt Orchestration Engine</span>
+                <span class="px-2.5 py-1 rounded-md bg-purple-950/60 text-purple-300 border border-purple-800/40">WhatsApp Cloud API</span>
+                <span class="px-2.5 py-1 rounded-md bg-pink-950/60 text-pink-300 border border-pink-800/40">Click to View Specs</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. BALANCED TWO-COLUMN CONTACT SYSTEM -->
+  <section id="contact" class="py-24 relative bg-[#090615] border-t border-purple-950/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        
+        <!-- Left Side: Contextual Header & Social Matrix -->
+        <div class="lg:col-span-5 space-y-8">
+          
+          <div>
+            <div class="inline-block px-4 py-1 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-400 font-semibold text-xs tracking-wider uppercase mb-3">
+              Full-Scale System Integrations
+            </div>
+            <h2 class="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-tight">
+              We build websites, mobile apps, and AI automations to scale your business.
+            </h2>
+          </div>
+
+          <p class="text-slate-300 text-base leading-relaxed">
+            We design custom, responsive sites and seamless mobile apps for iOS and Android. Our advanced AI automations streamline your workflows, eliminate repetitive tasks, and cut operational costs to boost efficiency.
+          </p>
+
+          <!-- Direct Integration Benefits Bullet points -->
+          
+
+          <!-- Direct Hotline & Direct Email Card -->
+          <div class="p-5 rounded-2xl bg-[#120D25] border border-purple-900/60 space-y-3">
+            <div class="text-xs font-mono text-purple-400 uppercase tracking-widest font-semibold">Priority Engineering Hotline</div>
+            <div class="flex flex-col sm:flex-row gap-4 justify-between sm:items-center">
+              <div>
+                <div class="text-lg font-bold text-white">+91 7010356050</div>
+                <div class="text-xs text-[#25D366] font-medium flex items-center gap-1.5 mt-0.5">
+                  <span class="w-2 h-2 rounded-full bg-[#25D366] animate-pulse"></span>
+                  WhatsApp Desk Online Now
+                </div>
+              </div>
+              <div class="text-right sm:border-l sm:border-purple-900/50 sm:pl-4">
+                <div class="text-xs text-slate-400">General Dispatch</div>
+                <div class="text-sm font-semibold text-pink-400">mail2vinotechnologies@gmail.com</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rounded Social Profile Icon Links -->
+          <div>
+            <div class="text-xs uppercase tracking-widest text-slate-400 font-semibold mb-4">Connect With Vino Technologies</div>
+            <div class="flex items-center gap-3">
+              
+              <!-- LinkedIn -->
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Vino Technologies on LinkedIn" class="w-12 h-12 rounded-full bg-[#16102D] hover:bg-pink-600/20 border border-purple-800/40 hover:border-pink-500 text-slate-300 hover:text-pink-400 flex items-center justify-center transition-all duration-300 shadow-sm hover:scale-110">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </a>
+
+              <!-- Behance -->
+              <a href="https://behance.net" target="_blank" rel="noopener noreferrer" aria-label="Vino Technologies AI on Behance" class="w-12 h-12 rounded-full bg-[#16102D] hover:bg-purple-600/20 border border-purple-800/40 hover:border-purple-500 text-slate-300 hover:text-purple-400 flex items-center justify-center transition-all duration-300 shadow-sm hover:scale-110">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M6.93 11.75c1.23 0 2.22-.38 2.22-1.63 0-1.15-.85-1.52-1.92-1.52H4.42v3.15h2.51zm.26 4.35c1.47 0 2.53-.45 2.53-1.96 0-1.39-.99-1.87-2.3-1.87H4.42v3.83h2.77zM18.87 9h-4.3v1.07h4.3V9zm-2.45 6.35c1.17 0 1.96-.64 2.1-1.67h-4.19c.11 1.05.92 1.67 2.09 1.67zm4.55-1.87c0-2.61-1.82-4.58-4.54-4.58-2.85 0-4.63 2.04-4.63 4.67 0 2.8 1.87 4.69 4.8 4.69 2.19 0 3.73-1.07 4.31-2.92h-2.1c-.32.61-.95.96-2.07.96-1.36 0-2.31-.83-2.45-2.09h6.68v-.73zm-14.15-7.6H2.17v12.23h5.05c2.47 0 4.41-1.11 4.41-3.6 0-1.41-.75-2.52-2.05-2.97 1.08-.43 1.76-1.39 1.76-2.62 0-2.22-1.78-3.04-4.26-3.04z"/>
+                </svg>
+              </a>
+
+              <!-- Dribbble -->
+              <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" aria-label="Vino Technologies AI on Dribbble" class="w-12 h-12 rounded-full bg-[#16102D] hover:bg-pink-600/20 border border-purple-800/40 hover:border-pink-500 text-slate-300 hover:text-pink-400 flex items-center justify-center transition-all duration-300 shadow-sm hover:scale-110">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm7.93 9.07c-.44-.04-2.54-.2-4.88.42-.14-.33-.28-.66-.43-1-.38-.85-.8-1.7-1.25-2.52 2.73-1.15 4.96-.32 6.56.1.04.16.07.33.09.5.01 0-.09 1.5-.09 2.5zm-5.46-4.69c.43.78.83 1.58 1.2 2.39-2.34-.58-4.54-.42-5.06-.38.86-1.46 2.24-2.5 3.86-2.01zm-5.59.85c.53-.04 2.92-.19 5.43.43-.53 1.15-1.12 2.27-1.76 3.34-1.92-.81-4.23-1.34-6.6-1.39.56-1.07 1.64-1.99 2.93-2.38zM3.88 12c2.47.05 4.88.6 6.87 1.45-.6 1.02-1.25 1.99-1.94 2.92-2.88-.41-5.03.35-5.32.46-.27-.89-.49-2.61.39-4.83zm5.66 6.36c.32-.12 2.29-.82 4.99-.44-.55 1.42-1.33 2.65-2.28 3.59-1.31-.5-2.03-1.89-2.71-3.15zm6.53.86c.92-.93 1.66-2.12 2.18-3.48 1.44.3 2.69.83 3.65 1.34-.96 1.25-2.72 2.14-5.83 2.14zm4.18-3.78c-1.03-.54-2.36-1.1-3.87-1.42.14-.34.27-.69.39-1.03 2.22-.59 4.3-.43 4.74-.4.07.94-.38 2.02-1.26 2.85z"/>
+                </svg>
+              </a>
+
+              <!-- GitHub -->
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Vino Technologies AI on GitHub" class="w-12 h-12 rounded-full bg-[#16102D] hover:bg-purple-600/20 border border-purple-800/40 hover:border-purple-500 text-slate-300 hover:text-purple-400 flex items-center justify-center transition-all duration-300 shadow-sm hover:scale-110">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                </svg>
+              </a>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Side: Beautifully Polished Vertical Intake Form -->
+    
+
+<!-- Engineering Project Intake Form -->
+<div class="lg:col-span-7">
+  <div class="glass-card rounded-3xl p-8 sm:p-10 relative overflow-hidden border border-pink-500/25 shadow-2xl">
+
+    <div class="flex items-center justify-between mb-8 pb-4 border-b border-purple-900/40">
+      <div>
+        <h3 class="font-display font-bold text-2xl text-white">Engineering Project Intake</h3>
+        <p class="text-xs text-slate-400 mt-1">Direct calendar sync upon strategy confirmation</p>
+      </div>
+      <span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
+        Slots Available Today
+      </span>
+    </div>
+
+    <form id="contactIntakeForm" class="space-y-6">
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+        <!-- Full Name -->
+        <div class="space-y-2">
+          <label for="fullName" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+            Full Name <span class="text-pink-500">*</span>
+          </label>
+          <div class="relative">
+            <input type="text" id="fullName" name="fullName" required
+              autocomplete="name"
+              placeholder="e.g. David Vance"
+              class="w-full px-4 py-3.5 rounded-xl glass-input text-sm placeholder-slate-500">
+            <span class="absolute right-3.5 top-3.5 text-slate-500">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <!-- Business Email -->
+        <div class="space-y-2">
+          <label for="businessEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+            Business Email <span class="text-pink-500">*</span>
+          </label>
+          <div class="relative">
+            <input type="email" id="businessEmail" name="businessEmail" required
+              autocomplete="email"
+              placeholder="david@company.com"
+              class="w-full px-4 py-3.5 rounded-xl glass-input text-sm placeholder-slate-500">
+            <span class="absolute right-3.5 top-3.5 text-slate-500">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+        <!-- WhatsApp Phone -->
+        <div class="space-y-2">
+          <label for="whatsappPhone" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+            WhatsApp Phone Number <span class="text-[#25D366]">*</span>
+          </label>
+          <div class="relative">
+            <input type="tel" id="whatsappPhone" name="whatsappPhone" required
+              autocomplete="tel"
+              placeholder="+1 (555) 349-2810"
+              class="w-full px-4 py-3.5 rounded-xl glass-input text-sm placeholder-slate-500">
+            <span class="absolute right-3.5 top-3.5 text-[#25D366]">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+              </svg>
+            </span>
+          </div>
+          <span class="text-[11px] text-slate-400">
+            Provide your WhatsApp number for project follow-up.
+          </span>
+        </div>
+
+        <!-- Project Type -->
+        <div class="space-y-2">
+          <label for="projectType" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+            Project Type Focus <span class="text-pink-500">*</span>
+          </label>
+          <div class="relative">
+            <select id="projectType" name="projectType" required
+              class="w-full px-4 py-3.5 rounded-xl glass-input text-sm appearance-none bg-[#120D21] cursor-pointer">
+              <option value="" disabled selected>Select Primary Objective</option>
+              <option value="whatsapp-agent">AI Agent Automation</option>
+              <option value="saas-platform">Enterprise SaaS Platform &amp; UI System</option>
+              <option value="corporate-web">Corporate Business Website Architecture</option>
+              <option value="others">Others Service</option>
+            </select>
+            <span class="absolute right-3.5 top-4 pointer-events-none text-slate-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Custom Requirements -->
+      <div class="space-y-2">
+        <label for="customRequirements" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+          Custom Requirements &amp; Current Workflow
+        </label>
+        <textarea id="customRequirements" name="customRequirements" rows="4"
+          placeholder="Detail your current lead volume, CRM stack (Hubspot, Salesforce, etc.), appointment scheduling goals, or specific website/app design requirements..."
+          class="w-full px-4 py-3.5 rounded-xl glass-input text-sm placeholder-slate-500"></textarea>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" id="submitBtn"
+        class="relative group w-full py-4 px-6 rounded-xl text-base font-bold text-white transition-all duration-300 overflow-hidden shadow-neon-pink">
+        <span class="absolute inset-0 bg-gradient-to-r from-pink-500 via-purple-600 to-pink-500 bg-[length:200%_auto] animate-[gradient_3s_ease_infinite]"></span>
+        <span class="relative flex items-center justify-center gap-2">
+          <span id="btnText">Schedule My Free Strategy Call</span>
+          <svg id="btnIcon" class="w-5 h-5 transition-transform group-hover:translate-x-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+          <span id="btnSpinner" class="hidden animate-spin h-5 w-5 border-2 border-white border-t-transparent rounded-full"></span>
+        </span>
+      </button>
+
+      <div class="flex flex-wrap items-center justify-center gap-6 text-[11px] text-slate-400 pt-1">
+        <span class="flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+          </svg>
+          NDA &amp; Strict Data Privacy SLA
+        </span>
+        <span class="flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-pink-400" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+          </svg>
+          Guaranteed Response &lt; 15 Mins
+        </span>
+      </div>
+
+    </form>
+  </div>
+</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 6. COMPREHENSIVE FOOTER MAP -->
+  <footer class="bg-[#05030A] border-t border-purple-950/80 pt-16 pb-12 relative text-slate-400 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-purple-900/30">
+        
+        <!-- Brand Metadata Column -->
+        <div class="lg:col-span-2 space-y-4">
+          <a href="#" class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-pink-600 to-purple-600 flex items-center justify-center text-white shadow-neon-pink">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2a8 8 0 0 0-8 8c0 3.3 2 6.2 5 7.4V22l4-2.5 4 2.5v-4.6c3-1.2 5-4.1 5-7.4a8 8 0 0 0-8-8z"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/></svg>
+            </div>
+            <span class="font-display font-extrabold text-2xl tracking-tight text-white">
+              AutoAgent<span class="text-pink-500">.AI</span>
+            </span>
+          </a>
+          <p class="text-slate-400 text-sm leading-relaxed max-w-sm">
+            Premier technology development and AI automation agency. Engineering high-converting websites, native mobile applications, and autonomous WhatsApp agent ecosystems for modern high-growth enterprises.
+          </p>
+          <div class="flex items-center gap-3 pt-2 text-xs font-mono text-purple-300">
+            <span class="flex h-2 w-2 rounded-full bg-[#25D366]"></span>
+            <span>Global Core Infrastructure Status: 100% Operational</span>
+          </div>
+        </div>
+
+        <!-- Categorical Platform Services -->
+        <div class="space-y-3">
+          <div class="font-display font-bold text-white text-base tracking-wide">Platform Services</div>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#features" class="hover:text-pink-400 transition-colors">24/7 AI WhatsApp Agents</a></li>
+            <li><a href="#portfolio" class="hover:text-pink-400 transition-colors">Enterprise Web Development</a></li>
+            <li><a href="#portfolio" class="hover:text-pink-400 transition-colors">Native Mobile App Suites</a></li>
+            <li><a href="#features" class="hover:text-pink-400 transition-colors">Automated Booking Pipelines</a></li>
+            <li><a href="#contact" class="hover:text-pink-400 transition-colors">Multi-Agent CRM Integration</a></li>
+            <li><a href="#contact" class="hover:text-pink-400 transition-colors">Custom LLM Fine-Tuning</a></li>
+          </ul>
+        </div>
+
+        <!-- Categorical Solutions & Industries -->
+        <div class="space-y-3">
+          <div class="font-display font-bold text-white text-base tracking-wide">Solutions &amp; Stacks</div>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#portfolio" class="hover:text-pink-400 transition-colors">SaaS &amp; High-Growth Tech</a></li>
+            <li><a href="#portfolio" class="hover:text-pink-400 transition-colors">High-Ticket Consultancies</a></li>
+            <li><a href="#portfolio" class="hover:text-pink-400 transition-colors">D2C &amp; E-Commerce Stores</a></li>
+            <li><a href="#portfolio" class="hover:text-pink-400 transition-colors">Medical &amp; Dental Practices</a></li>
+            <li><a href="#portfolio" class="hover:text-pink-400 transition-colors">Real Estate Brokerages</a></li>
+            <li><a href="#contact" class="hover:text-pink-400 transition-colors">Enterprise Architecture Audits</a></li>
+          </ul>
+        </div>
+
+        <!-- Operational Document Links & Legal -->
+        <div class="space-y-3">
+          <div class="font-display font-bold text-white text-base tracking-wide">Legal &amp; Compliance</div>
+          <ul class="space-y-2 text-xs">
+            <li><a href="privacy-policy.html" class="hover:text-pink-400 transition-colors">Privacy Policy</a></li>
+            <li><a href="terms-and-conditions.html" class="hover:text-pink-400 transition-colors">Terms &amp; Conditions</a></li>
+            <li><a href="#" class="hover:text-pink-400 transition-colors">WhatsApp Cloud SLA Agreement</a></li>
+            <li><a href="#" class="hover:text-pink-400 transition-colors">SOC-2 Type II Compliance</a></li>
+            <li><a href="#" class="hover:text-pink-400 transition-colors">Data Processing Addendum (DPA)</a></li>
+            <li><a href="#" class="hover:text-pink-400 transition-colors">Cookie Preferences</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Copyright Signatures Explicitly Set to 2026 -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <div>
+          &copy; 2026 Vino Technologies. All rights reserved. Built with precision for autonomous enterprise operations.
+        </div>
+        <div class="flex items-center space-x-6">
+          <span class="text-slate-400">Timezone: UTC / Global CDN</span>
+          <span class="text-purple-400">Engineered with Pink &amp; Purple Neon Aesthetic</span>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- MODAL: Portfolio Detailed View -->
+  <div id="portfolioModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-2xl w-full p-6 sm:p-8 relative border border-pink-500/40 shadow-2xl animate-float">
+      <button onclick="closePortfolioModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white p-2">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div id="modalContent">
+        <!-- Injected via openPortfolioModal -->
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT: Interactive Logic, Chat Simulations, Modals, Forms -->
+  <script>
+    // Mobile navigation drawer toggle
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Chat Simulation Presets
+    const chatSimulations = {
+      booking: [
+        { type: 'timestamp', text: 'Today • 02:41 AM (Out of Office Hours)' },
+        { type: 'user', text: 'Hey, we need an urgent enterprise migration audit for our fintech app tomorrow evening. Any engineer available?', time: '2:41 AM' },
+        { 
+          type: 'logic', 
+          header: '⚡ AI LOGIC ENGINE TRIGGER', 
+          latency: 'LATENCY: 480ms',
+          lines: [
+            '▶ Intent: Request_Consultation | Priority: High-Ticket',
+            '▶ Google Calendar Query: Found 8:00 PM Slot'
+          ]
+        },
+        { 
+          type: 'bot', 
+          text: 'Hello! Yes, absolutely. Our Principal Architect Marcus has a dedicated slot open tomorrow at <span class="font-bold text-amber-300">8:00 PM EST</span>.<br><br>I\'ve provisionally reserved it for you. Shall I confirm your spot and send the Google Meet calendar invite?',
+          time: '2:41 AM ✓✓'
+        },
+        { type: 'user', text: 'Yes please! Lock in 8:00 PM. My email is alex@vortexfintech.io.', time: '2:42 AM' },
+        {
+          type: 'sync',
+          title: 'APPOINTMENT SECURED AUTOMATICALLY',
+          items: [
+            '📅 Event: Fintech Architecture Audit',
+            '🕒 Time: Tomorrow, 8:00 PM - 8:45 PM EST',
+            '👤 Client: alex@vortexfintech.io',
+            '🔗 Status: Calendar Invite & Hubspot Deal Created'
+          ]
+        }
+      ],
+      reschedule: [
+        { type: 'timestamp', text: 'Today • 11:15 PM' },
+        { type: 'user', text: 'Hey team, I had a sudden board conflict for tomorrow\'s 2 PM strategy call. Can we shift to Friday morning?', time: '11:15 PM' },
+        { 
+          type: 'logic', 
+          header: '⚡ RESCHEDULE AUTOMATION TRIGGER', 
+          latency: 'LATENCY: 320ms',
+          lines: [
+            '▶ Intent: Reschedule_Meeting | ID: #MEET-992',
+            '▶ Cal Availability Check: Friday 10:00 AM & 11:30 AM Open'
+          ]
+        },
+        { 
+          type: 'bot', 
+          text: 'No problem at all! I have released your Thursday 2:00 PM slot. For Friday morning, Marcus has:<br>• 10:00 AM EST<br>• 11:30 AM EST<br><br>Reply with "1" for 10 AM or "2" for 11:30 AM.',
+          time: '11:15 PM ✓✓'
+        },
+        { type: 'user', text: '1 please, 10 AM works perfect!', time: '11:16 PM' },
+        {
+          type: 'sync',
+          title: 'CALENDAR RE-SYNCHRONIZED',
+          items: [
+            '🔄 Old Slot (Thu 2 PM): Released to Waitlist',
+            '📅 New Slot: Friday, 10:00 AM EST',
+            '🔔 Status: Google Calendar & Zoom Link Auto-Updated'
+          ]
+        }
+      ],
+      qualify: [
+        { type: 'timestamp', text: 'Today • 01:20 AM' },
+        { type: 'user', text: 'Hi, what are your agency rates for a full web redesign and custom AI agent build?', time: '1:20 AM' },
+        { 
+          type: 'logic', 
+          header: '⚡ INBOUND LEAD SCORING & QUALIFICATION', 
+          latency: 'LATENCY: 510ms',
+          lines: [
+            '▶ Intent: Pricing_Inquiry | Stage: Discovery',
+            '▶ Lead Qualification Matrix Triggered'
+          ]
+        },
+        { 
+          type: 'bot', 
+          text: 'Great to connect! Our full-stack custom engineering tiers typically start at $5k for bespoke AI agents and $12k+ for complete enterprise web platforms.<br><br>To give you an exact blueprint, what is your estimated timeline and current team size?',
+          time: '1:20 AM ✓✓'
+        },
+        { type: 'user', text: 'We have 25 employees and want to launch in 4-6 weeks with a $20k budget.', time: '1:21 AM' },
+        {
+          type: 'sync',
+          title: 'VIP LEAD SCORE: 98/100 (HIGH PRIORITY)',
+          items: [
+            '💰 Budget Match: $20,000 Verified',
+            '⚡ Escalation: Instant SMS Alert Sent to Managing Director',
+            '📅 Direct Booking Link: Auto-Dispatched via WhatsApp'
+          ]
+        }
+      ]
+    };
+
+    function renderChat(messages) {
+      const container = document.getElementById('chatMessages');
+      container.innerHTML = '';
+
+      messages.forEach(msg => {
+        if (msg.type === 'timestamp') {
+          container.innerHTML += `
+            <div class="flex justify-center">
+              <span class="px-3 py-0.5 rounded-full bg-[#182229] text-[10px] text-slate-400 border border-slate-700/50">
+                ${msg.text}
+              </span>
+            </div>`;
+        } else if (msg.type === 'user') {
+          container.innerHTML += `
+            <div class="flex flex-col items-start max-w-[85%]">
+              <div class="whatsapp-bubble-received p-3 shadow-sm">
+                <p class="text-slate-100">${msg.text}</p>
+                <span class="text-[9px] text-slate-400 block text-right mt-1">${msg.time}</span>
+              </div>
+            </div>`;
+        } else if (msg.type === 'logic') {
+          const linesHtml = msg.lines.map(l => `<div class="text-slate-300 font-mono text-[10.5px]">${l}</div>`).join('');
+          container.innerHTML += `
+            <div class="p-2.5 rounded-xl bg-purple-950/60 border border-purple-500/30 text-[11px] text-purple-200 space-y-1 backdrop-blur-sm">
+              <div class="flex items-center justify-between font-mono text-[10px] text-pink-400 font-bold">
+                <span>${msg.header}</span>
+                <span class="text-emerald-400">${msg.latency}</span>
+              </div>
+              ${linesHtml}
+            </div>`;
+        } else if (msg.type === 'bot') {
+          container.innerHTML += `
+            <div class="flex flex-col items-end max-w-[90%] ml-auto">
+              <div class="whatsapp-bubble-sent p-3 shadow-md">
+                <p class="text-slate-100 leading-relaxed">${msg.text}</p>
+                <div class="mt-2 pt-2 border-t border-emerald-700/40 flex items-center justify-between text-[10px]">
+                  <span class="text-emerald-300 font-semibold">1-Click Automated Action</span>
+                  <span class="text-[9px] text-emerald-200">${msg.time}</span>
+                </div>
+              </div>
+            </div>`;
+        } else if (msg.type === 'sync') {
+          const itemsHtml = msg.items.map(it => `<div>${it}</div>`).join('');
+          container.innerHTML += `
+            <div class="p-3 rounded-xl bg-gradient-to-r from-emerald-950/80 to-purple-950/80 border border-emerald-500/40 text-xs text-white space-y-2 shadow-lg">
+              <div class="flex items-center gap-2 text-emerald-400 font-bold">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                <span>${msg.title}</span>
+              </div>
+              <div class="bg-[#110D20] p-2 rounded-lg font-mono text-[11px] text-slate-300 space-y-1">
+                ${itemsHtml}
+              </div>
+            </div>`;
+        }
+      });
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function runSimulation(scenario) {
+      // Toggle button styles
+      ['booking', 'reschedule', 'qualify'].forEach(id => {
+        const btn = document.getElementById('btn-tab-' + id);
+        if (id === scenario) {
+          btn.className = "px-3 py-1.5 rounded-lg bg-pink-500 text-white font-semibold flex items-center gap-1.5 shadow-neon-pink";
+        } else {
+          btn.className = "px-3 py-1.5 rounded-lg bg-purple-950/80 text-purple-300 hover:text-white font-semibold flex items-center gap-1.5 border border-purple-800/50";
+        }
+      });
+      renderChat(chatSimulations[scenario]);
+    }
+
+    // Custom chat simulator input
+    function sendSimulatedUserMessage() {
+      const input = document.getElementById('simCustomInput');
+      const text = input.value.trim();
+      if (!text) return;
+      
+      const container = document.getElementById('chatMessages');
+      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      // Append user msg
+      container.innerHTML += `
+        <div class="flex flex-col items-start max-w-[85%]">
+          <div class="whatsapp-bubble-received p-3 shadow-sm">
+            <p class="text-slate-100">${text}</p>
+            <span class="text-[9px] text-slate-400 block text-right mt-1">${time}</span>
+          </div>
+        </div>`;
+      
+      input.value = '';
+      container.scrollTop = container.scrollHeight;
+
+      // Simulated automated logic trigger
+      setTimeout(() => {
+        container.innerHTML += `
+          <div class="p-2.5 rounded-xl bg-purple-950/60 border border-purple-500/30 text-[11px] text-purple-200 space-y-1 backdrop-blur-sm">
+            <div class="flex items-center justify-between font-mono text-[10px] text-pink-400 font-bold">
+              <span>⚡ LIVE PARSER: "${text.substring(0, 24)}..."</span>
+              <span class="text-emerald-400">LATENCY: 390ms</span>
+            </div>
+            <div class="text-slate-300 font-mono text-[10px]">▶ Match: Intent_Vino Technologies_LeadCapture | State: Dispatched</div>
+          </div>`;
+        container.scrollTop = container.scrollHeight;
+      }, 500);
+
+      // Automated Bot reply
+      setTimeout(() => {
+        container.innerHTML += `
+          <div class="flex flex-col items-end max-w-[90%] ml-auto">
+            <div class="whatsapp-bubble-sent p-3 shadow-md">
+              <p class="text-slate-100 leading-relaxed">
+                Thank you for your message! Our Vino Technologies engine processed your inquiry in 410ms. A solution architect is queued to review your custom specs. Would you like to schedule a 15-minute introductory call?
+              </p>
+              <div class="mt-2 pt-2 border-t border-emerald-700/40 flex items-center justify-between text-[10px]">
+                <span class="text-emerald-300 font-semibold">⚡ Instant AI Agent Response</span>
+                <span class="text-[9px] text-emerald-200">${time} ✓✓</span>
+              </div>
+            </div>
+          </div>`;
+        container.scrollTop = container.scrollHeight;
+      }, 1200);
+    }
+
+    // Enter key support for simulation
+ const simInput = document.getElementById('simCustomInput');
+
+if (simInput) {
+  simInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') sendSimulatedUserMessage();
+  });
+}
+
+    // Portfolio Modals Data
+    const portfolioData = {
+      saas: {
+        tag: 'Responsive Website',
+        title: 'Valstom Energy',
+        metrics: 'https://valstomenergy.com/',
+        stack: ['FIGMA AI', 'HTML5', 'CSS3', 'JavaScript', 'React JS'],
+        description: 'Valstom Energy supplies integrated equipment packages—valves, pipes, pumps, and steel—for oil, gas, power, water, and process industries.',
+        deliverables: ['Custom Design System in Figma AI', 'Full Responsive React Component Suite', 'AI-Generated Industrial Asset Pipeline', 'AWS Cloud Infrastructure Deployment']
+      },
+      web: {
+        tag: 'Web Design',
+        title: 'My Tech Wings (Laptop sales & service)',
+        metrics: 'https://mytechwings.com/',
+        stack: ['FIGMA AI', 'React vite', 'node. Js', 'HTML,CSS', 'mongoDB'],
+        description: 'It is an e-commerce platform for a Chennai-based company specializing in certified refurbished laptops and expert repair services.',
+        deliverables: ['Responsive Mobile-Optimized UI/UX', 'Order Management System', 'E-Commerce Online Storefront', 'Customer Support & Service Modules']
+      },
+      ecommerce: {
+        tag: 'E-Commerce webiste | Android mobile app',
+        title: 'Niorra',
+        metrics: 'https://niorra.eu/#home',
+        stack: ['Shopify Plus Headless', 'Hydrogen', 'GraphQL', 'Stripe Elements', 'WhatsApp Commerce API'],
+        description: 'Niorra is a Germany-based e-commerce store offering authentic Indian ethnic wear. Built with clean UX, bilingual support (EN/DE), and secure global payment gateways for seamless shopping.',
+        deliverables: ['FIGMA AI', 'Chat GPT Pro for images', 'Payment Gateway', 'UX Engineering']
+      },
+      mobile: {
+        tag: 'Mobile Application',
+        title: 'Whats app AI Agent',
+        metrics: 'iOS & Android Native',
+        stack: ['Meta Cloud API', 'Prompt Orchestration Engine', 'API Connectors', 'CI/CD Pipeline', 'Ingestion Pipeline'],
+        description: 'A WhatsApp AI Agent is an automated assistant powered by LLMs that handles customer chats 24/7. Unlike basic rule-based bots, it understands intent, context, and natural language to answer FAQs, book appointments, qualify leads, and take actions via API integrations.',
+        deliverables: ['Cross-Platform iOS & Android Native Builds', 'Push Notification Alert Pipeline', 'Live Audio & Text Stream Transcription', 'Biometric FaceID / TouchID Security']
+      }
+    };
+
+    function openPortfolioModal(key) {
+      const item = portfolioData[key];
+      const container = document.getElementById('modalContent');
+      
+      const stackBadges = item.stack.map(s => `<span class="px-3 py-1 rounded-lg bg-purple-950/80 border border-purple-800 text-purple-300 text-xs font-semibold">${s}</span>`).join('');
+      const deliverablesList = item.deliverables.map(d => `<li class="flex items-center gap-2 text-slate-300 text-sm"><span class="text-pink-400 font-bold">✓</span> ${d}</li>`).join('');
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-pink-500/20 border border-pink-500/40 text-pink-300 text-xs font-bold uppercase tracking-wider">${item.tag}</span>
+            <h3 class="font-display font-black text-3xl text-white mt-3">${item.title}</h3>
+            <p class="text-emerald-400 font-mono text-xs font-semibold mt-1">${item.metrics}</p>
+          </div>
+
+          <p class="text-slate-300 text-sm leading-relaxed">${item.description}</p>
+
+          <div>
+            <h4 class="text-xs uppercase tracking-widest text-slate-400 font-bold mb-3">Key Engineering Deliverables</h4>
+            <ul class="space-y-2">${deliverablesList}</ul>
+          </div>
+
+          <div>
+            <h4 class="text-xs uppercase tracking-widest text-slate-400 font-bold mb-3">Technology Stack</h4>
+            <div class="flex flex-wrap gap-2">${stackBadges}</div>
+          </div>
+
+          <div class="pt-4 border-t border-purple-900/50 flex justify-between items-center">
+            <span class="text-xs text-slate-400">Ready to build something similar?</span>
+            <a href="#contact" onclick="closePortfolioModal()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold text-xs shadow-neon-pink">
+              Schedule Free Scope Call
+            </a>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('portfolioModal');
+
+if (modal) {
+  modal.classList.remove('hidden');
+} else {
+  console.error('Portfolio modal element not found!');
+}
+    }
+
+
+
+function playDemoVideo() {
+  const preview = document.getElementById("demo-preview");
+  const video = document.getElementById("demoVideo");
+  const error = document.getElementById("video-error");
+
+  preview.classList.remove("hidden");
+  error.classList.add("hidden");
+
+  preview.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+  video.play().catch(() => {
+    // Video remains visible with controls if playback fails.
+  });
+}
+
+document.getElementById("demoVideo").addEventListener("error", () => {
+  document.getElementById("video-error").classList.remove("hidden");
+});
+
+
+
+
+
+    function closePortfolioModal() {
+      document.getElementById('portfolioModal').classList.add('hidden');
+    }
+
+    // Close modal on outside click
+    window.addEventListener('click', (e) => {
+      const modal = document.getElementById('portfolioModal');
+      if (e.target === modal) closePortfolioModal();
+    });
+
+/* Contact Form Intake Submission */
+
+async function handleFormSubmit(event) {
+  event.preventDefault();
+
+  const form = event.currentTarget;
+  const submitBtn = document.getElementById("submitBtn");
+  const btnText = document.getElementById("btnText");
+  const btnIcon = document.getElementById("btnIcon");
+  const btnSpinner = document.getElementById("btnSpinner");
+
+  if (!form || !submitBtn || !btnText || !btnIcon || !btnSpinner) {
+    alert("Form configuration error. Please refresh and try again.");
+    return;
+  }
+
+  if (!form.reportValidity()) return;
+
+  // FormSubmit recipient
+  const endpoint = "https://formsubmit.co/ajax/mail2vinotechnologies@gmail.com";
+
+  const fieldNames = [
+    "fullName",
+    "businessEmail",
+    "whatsappPhone",
+    "projectType",
+    "customRequirements"
+  ];
+
+  // Collect and validate all five fields.
+  const formData = new FormData();
+
+  for (const name of fieldNames) {
+    const field = form.elements.namedItem(name);
+
+    if (!field || !("value" in field)) {
+      alert(`Form configuration error: missing "${name}".`);
+      return;
+    }
+
+    formData.append(name, field.value.trim());
+  }
+
+  // Loading state
+  submitBtn.disabled = true;
+  btnText.textContent = "Sending...";
+  btnIcon.classList.add("hidden");
+  btnSpinner.classList.remove("hidden");
+
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        Accept: "application/json"
+      },
+      body: formData
+    });
+
+    const responseText = await response.text();
+    let result;
+
+    try {
+      result = JSON.parse(responseText);
+    } catch {
+      throw new Error(
+        `Unexpected response from FormSubmit (HTTP ${response.status}).`
+      );
+    }
+
+    const confirmed =
+      result &&
+      (result.success === true || result.success === "true");
+
+    if (!response.ok || !confirmed) {
+      throw new Error(
+        result?.message ||
+        `FormSubmit rejected the request (HTTP ${response.status}).`
+      );
+    }
+
+    form.reset();
+
+    alert(
+      "Thank you! Your inquiry was submitted successfully."
+    );
+
+  } catch (error) {
+    console.error("FormSubmit submission error:", error);
+
+    if (error instanceof TypeError) {
+      alert(
+        "Could not connect to FormSubmit. Check your internet connection and try again."
+      );
+    } else {
+      alert(`Your request could not be submitted: ${error.message}`);
+    }
+
+  } finally {
+    submitBtn.disabled = false;
+    btnText.textContent = "Schedule My Free Strategy Call";
+    btnIcon.classList.remove("hidden");
+    btnSpinner.classList.add("hidden");
+  }
+}
+
+// Register the form handler only once.
+// Remove onsubmit="handleFormSubmit(event)" from the HTML
+// if using this listener.
+const contactForm = document.getElementById("contactIntakeForm");
+
+if (contactForm) {
+  contactForm.addEventListener("submit", handleFormSubmit);
+}
+
+function resetIntakeForm() {
+  const successMessage =
+    document.getElementById("formSuccessMessage");
+
+  successMessage.classList.add("hidden");
+
+  document.getElementById("contactIntakeForm").reset();
+
+  document.getElementById("fullName").focus();
+}
+
+  </script>
+</body>
+</html>
